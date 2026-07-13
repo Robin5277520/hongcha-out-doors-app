@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="new-btn" bindtap="onNewConversation">
+    <text class="new-icon">+</text>
+    <text>新建对话</text>
+  </view>
+
+  <view wx:if="{{conversations.length === 0}}" class="empty">
+    <text class="empty-text">暂无历史对话</text>
+  </view>
+
+  <view wx:else class="list">
+    <view
+      wx:for="{{conversations}}"
+      wx:key="id"
+      class="item"
+      bindtap="onTapConversation"
+      data-id="{{item.id}}"
+    >
+      <view class="item-main">
+        <view class="item-title">{{item.title || '新对话'}}</view>
+        <view class="item-meta">{{item.msgCount || 0}} 条消息 · {{item._formattedTime}}</view>
+      </view>
+      <view class="item-del" catchtap="onDeleteConversation" data-id="{{item.id}}">删除</view>
+    </view>
+  </view>
+</view>

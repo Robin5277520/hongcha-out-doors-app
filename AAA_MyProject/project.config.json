@@ -1,0 +1,58 @@
+{
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "useCompilerPlugins": false,
+    "minifyWXML": true
+  },
+  "compileType": "miniprogram",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      {
+        "value": "codes_from_github",
+        "type": "folder"
+      },
+      {
+        "value": "ai_agent",
+        "type": "folder"
+      },
+      {
+        "value": "Pictures",
+        "type": "folder"
+      },
+      {
+        "value": ".claude",
+        "type": "folder"
+      },
+      {
+        "value": "*.doc",
+        "type": "glob"
+      },
+      {
+        "value": "*.log",
+        "type": "glob"
+      },
+      {
+        "value": ".env",
+        "type": "file"
+      },
+      {
+        "value": ".env.example",
+        "type": "file"
+      }
+    ],
+    "include": []
+  },
+  "appid": "wxb202a8849bec0049",
+  "editorSetting": {}
+}

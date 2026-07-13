@@ -1,0 +1,93 @@
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <view wx:if="{{showTokenWarning}}" class="token-warning">
+    <text class="token-warn-text">对话较长（约 {{tokenCount}} tokens），建议开启新对话以获得更好体验</text>
+    <view class="token-warn-btn" bindtap="onNewChat">新对话</view>
+  </view>
+
+  <view class="top-bar">
+    <view class="top-bar-left" bindtap="onOpenHistory">历史</view>
+    <text class="top-bar-title">AI出行助手</text>
+    <view class="top-bar-plus" bindtap="onNewChat">+</view>
+  </view>
+
+  <scroll-view class="message-list" scroll-y scroll-top="{{scrollTop}}" scroll-with-animation>
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="message {{item.role}}">
+        <view class="bubble {{item.role}}">
+          <!-- 富文本消息 -->
+          <view wx:if="{{item.type === 'text'}}" class="rich-content">
+            <block wx:for="{{item.segments}}" wx:for-item="seg" wx:key="idx">
+              <!-- 图片 -->
+              <view wx:if="{{seg.type === 'image'}}" class="img-wrap">
+                <image
+                  src="{{seg.url}}"
+                  mode="widthFix"
+                  class="content-image"
+                  bindtap="onPreviewImage"
+                  data-url="{{seg.url}}"
+                  data-urls="{{item.imageUrls}}"
+                />
+              </view>
+
+              <!-- 标题 -->
+              <view wx:elif="{{seg.type === 'h2'}}" class="heading h2">{{seg.text}}</view>
+              <view wx:elif="{{seg.type === 'h3'}}" class="heading h3">{{seg.text}}</view>
+              <view wx:elif="{{seg.type === 'h4'}}" class="heading h4">{{seg.text}}</view>
+
+              <!-- 表格行 -->
+              <view wx:elif="{{seg.type === 'table-item'}}" class="table-item">{{seg.text}}</view>
+
+              <!-- 列表项 -->
+              <view wx:elif="{{seg.type === 'li'}}" class="li-item">{{seg.text}}</view>
+
+              <!-- 链接 -->
+              <text wx:elif="{{seg.type === 'link'}}" class="link" bindtap="onTapLink" data-url="{{seg.url}}">{{seg.text}}</text>
+
+              <!-- 行内代码 -->
+              <text wx:elif="{{seg.type === 'code'}}" class="code">{{seg.text}}</text>
+
+              <!-- 粗体 / 普通文本 -->
+              <text wx:elif="{{seg.type === 'bold'}}" class="bold">{{seg.text}}</text>
+              <text wx:elif="{{seg.type === 'text'}}">{{seg.text}}</text>
+            </block>
+          </view>
+
+          <!-- 可执行 Action 卡片 -->
+          <view wx:if="{{item.type === 'action'}}" class="action-card" bindtap="onTapAction" data-action="{{item.actionData}}">
+            <text class="action-text">{{item.content}}</text>
+            <view class="action-btn">点击打开</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{loading}}" class="message assistant">
+      <view class="bubble assistant">
+        <view class="loading">思考中...</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="quick-actions">
+    <view
+      wx:for="{{quickActions}}"
+      wx:key="*this"
+      class="quick-btn"
+      bindtap="onQuickAction"
+      data-action="{{item}}"
+    >{{item}}</view>
+  </view>
+
+  <view class="input-bar">
+    <input
+      class="input"
+      placeholder="请输入你的出行需求..."
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      confirm-type="send"
+      bindconfirm="onSend"
+    />
+    <button class="send-btn" bindtap="onSend" disabled="{{loading}}">发送</button>
+  </view>
+</view>

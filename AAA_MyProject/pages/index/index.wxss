@@ -1,0 +1,262 @@
+/* pages/index/index.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.message-list {
+  flex: 1;
+  padding: 20rpx;
+  overflow-y: auto;
+}
+
+.message {
+  display: flex;
+  margin-bottom: 20rpx;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message.assistant {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+.bubble.user {
+  background-color: #07c160;
+  color: white;
+}
+
+.bubble.assistant {
+  background-color: white;
+  color: #333;
+  border: 1rpx solid #e5e5e5;
+}
+
+/* -- 富文本内容 -- */
+.rich-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 图片 */
+.img-wrap {
+  margin: 12rpx 0;
+}
+.content-image {
+  width: 100%;
+  max-width: 400rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid #eee;
+}
+
+/* 标题 */
+.heading {
+  font-weight: 600;
+  margin: 12rpx 0 4rpx 0;
+}
+.h2 { font-size: 34rpx; color: #1a1a1a; }
+.h3 { font-size: 30rpx; color: #333; }
+.h4 { font-size: 28rpx; color: #555; }
+
+/* 表格行 */
+.table-item {
+  font-size: 26rpx;
+  color: #555;
+  padding: 8rpx 12rpx;
+  margin: 4rpx 0;
+  background-color: #f9fafb;
+  border-radius: 6rpx;
+  border-left: 4rpx solid #07c160;
+}
+
+/* 列表项 */
+.li-item {
+  padding: 4rpx 0 4rpx 16rpx;
+  position: relative;
+}
+.li-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #07c160;
+}
+
+/* 链接 */
+.link {
+  color: #0369a1;
+  text-decoration: underline;
+  padding: 4rpx 8rpx;
+  background-color: #e0f2fe;
+  border-radius: 6rpx;
+}
+
+/* 行内代码 */
+.code {
+  font-family: monospace;
+  background-color: #f0f0f0;
+  padding: 2rpx 8rpx;
+  border-radius: 4rpx;
+  font-size: 26rpx;
+}
+
+/* 粗体 */
+.bold {
+  font-weight: 600;
+}
+
+/* -- Action 卡片 -- */
+.action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f0f9ff;
+  border-radius: 12rpx;
+  border: 2rpx solid #bae6fd;
+}
+
+.action-text {
+  color: #0369a1;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+
+.action-btn {
+  background-color: #0284c7;
+  color: white;
+  padding: 12rpx 32rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+/* -- 加载 -- */
+.loading {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* -- 快捷按钮 -- */
+.quick-actions {
+  display: flex;
+  padding: 16rpx 20rpx;
+  gap: 16rpx;
+  background-color: white;
+  border-top: 1rpx solid #e5e5e5;
+}
+
+.quick-btn {
+  padding: 12rpx 24rpx;
+  background-color: #f0fdf4;
+  color: #15803d;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  border: 1rpx solid #bbf7d0;
+}
+
+/* -- 输入栏 -- */
+.input-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  background-color: white;
+  border-top: 1rpx solid #e5e5e5;
+  gap: 16rpx;
+}
+
+.input {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 20rpx;
+  background-color: #f5f5f5;
+  border-radius: 36rpx;
+  font-size: 30rpx;
+}
+
+.send-btn {
+  width: 120rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  padding: 0;
+  background-color: #07c160;
+  color: white;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+}
+
+.send-btn[disabled] {
+  background-color: #9ca3af;
+}
+
+/* -- Token 警告条 -- */
+.token-warning {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 20rpx;
+  background-color: #fff7ed;
+  border-bottom: 2rpx solid #fed7aa;
+}
+
+.token-warn-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #c2410c;
+}
+
+.token-warn-btn {
+  padding: 8rpx 24rpx;
+  background-color: #ea580c;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  white-space: nowrap;
+  margin-left: 16rpx;
+}
+
+/* -- 顶部栏 -- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  background-color: white;
+  border-bottom: 1rpx solid #e5e5e5;
+}
+
+.top-bar-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.top-bar-left {
+  font-size: 26rpx;
+  color: #07c160;
+  padding: 4rpx 0;
+}
+
+.top-bar-plus {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #07c160;
+  border: 2rpx solid #07c160;
+  border-radius: 50%;
+  line-height: 1;
+}
